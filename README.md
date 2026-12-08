@@ -1,0 +1,105 @@
+# Specway API Library MCP server
+
+`https://specway.com/mcp` is a remote MCP server that gives your assistant the real endpoints, parameters, schemas and authentication for 1,400+ public APIs, read from their OpenAPI docs on [Specway](https://specway.com). Code written against an API then matches the API instead of a guess.
+
+It does two things:
+
+- **Look up public APIs.** Search the library by name or by what an API does, then read its endpoints, parameters, schemas, authentication and guides. No account or sign-in needed.
+- **Manage your own Specway docs.** After you sign in with a Specway account, list your APIs, sync one from its spec URL, turn an API on or off, hide an endpoint, or reword an endpoint's description.
+
+This repository holds the documentation for the server. The server itself is hosted by Specway, so there is nothing to install or run.
+
+Registry name: `com.specway/api-library`
+
+## Set it up
+
+The server speaks Streamable HTTP at `https://specway.com/mcp`.
+
+### VS Code with GitHub Copilot
+
+Add this to `.vscode/mcp.json` in your workspace, or run **MCP: Add Server** from the Command Palette and paste the URL:
+
+```json
+{
+  "servers": {
+    "specway": {
+      "type": "http",
+      "url": "https://specway.com/mcp"
+    }
+  }
+}
+```
+
+Then open Copilot Chat in agent mode and the Specway tools are available.
+
+### Claude
+
+Specway is in Claude's connector directory. Open **Settings**, then **Connectors**, find **Specway** and select **Connect**.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http specway https://specway.com/mcp
+```
+
+### Cursor
+
+Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
+
+```json
+{
+  "mcpServers": {
+    "specway": { "url": "https://specway.com/mcp" }
+  }
+}
+```
+
+### Other clients
+
+Any client that supports remote MCP servers over Streamable HTTP can use `https://specway.com/mcp`.
+
+## Sign-in
+
+Library lookups need no sign-in. The tools that manage your own docs use OAuth: the first time you call one, your client opens a Specway sign-in page.
+
+## Use it
+
+Ask in plain language. For example:
+
+- "Find an API that sends SMS and show me how to authenticate."
+- "How do I create a refund with the Stripe API? Write it in Python."
+- "What parameters does GitHub's list repository issues endpoint take?"
+- "List my Specway APIs and tell me which ones are turned off."
+- "Sync my Payments API from its spec URL and tell me what changed."
+- "Hide the internal health check endpoint from my docs."
+
+## Tools
+
+| Tool | What it does | Sign-in |
+|------|--------------|---------|
+| `specway_find_api` | Finds public APIs by name or by what they do | No |
+| `specway_get_site` | Reads a docs site: its APIs, base URL and auth | No |
+| `specway_list_endpoints` | Lists or searches a site's endpoints | No |
+| `specway_get_endpoint` | Reads one endpoint with its schemas and auth | No |
+| `specway_get_guides` | Reads a site's authentication, quickstart and recipe guides | No |
+| `specway_get_docs_site` | Reads your organization's docs site | Yes |
+| `specway_list_apis` | Lists your APIs and whether each is on | Yes |
+| `specway_get_api` | Reads one of your APIs and its endpoints | Yes |
+| `specway_sync_api` | Re-reads an API's spec URL and applies the changes | Yes |
+| `specway_set_api_active` | Turns one of your APIs on or off | Yes |
+| `specway_set_endpoint_visible` | Hides or shows one endpoint | Yes |
+| `specway_update_endpoint_description` | Rewrites one endpoint's description | Yes |
+
+The library tools are read-only and never call the APIs they describe. The tools that change your docs are marked as such, so most clients ask before running them. Private docs never appear in the library.
+
+A sync makes the spec the source of truth again, so a description edited through `specway_update_endpoint_description` is replaced by the spec's text on the next sync. Put lasting wording changes in the spec.
+
+## Cost
+
+Free. The API library costs nothing to use, and managing your own docs works on every Specway plan within its usual limits.
+
+## More
+
+- Full guide: [Use Specway in AI assistants](https://specway.com/help/ai-and-agents/use-specway-in-ai-assistants)
+- Feature page: [specway.com/features/mcp-server](https://specway.com/features/mcp-server)
+- Questions or problems: open an issue in this repository
