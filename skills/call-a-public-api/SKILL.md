@@ -7,7 +7,7 @@ description: Write code against a public API (Stripe, Twilio, GitHub, OpenAI and
 
 Specway's library holds the published OpenAPI docs of public APIs. Read the endpoint before writing code, so the path, parameters and auth match the API as it is today.
 
-No sign-in is needed for any step here.
+These steps only read the public library, so they work with any Specway account, including a free one with no docs of its own.
 
 ## Steps
 

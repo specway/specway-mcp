@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "specway": { "type": "http", "url": "https://specway.com/mcp" }
+    "specway": { "type": "http", "url": "https://specway.com/api/mcp" }
   }
 }
