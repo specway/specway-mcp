@@ -42,6 +42,20 @@ Specway is in Claude's connector directory. Open **Settings**, then **Connectors
 claude mcp add --transport http specway https://specway.com/mcp
 ```
 
+### Claude Code plugin (server plus skills)
+
+The plugin adds the server and four skills that teach the assistant the common jobs: calling a public API from its real docs, updating your docs from your spec, auditing your docs site, and improving endpoint descriptions.
+
+```
+/plugin install specway --marketplace specway/specway-mcp
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/specway/specway-mcp
+```
+
 ### Cursor
 
 Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
@@ -72,6 +86,17 @@ Ask in plain language. For example:
 - "List my Specway APIs and tell me which ones are turned off."
 - "Sync my Payments API from its spec URL and tell me what changed."
 - "Hide the internal health check endpoint from my docs."
+
+## Skills
+
+The `skills/` folder holds workflow instructions in the open Agent Skills format (one `SKILL.md` per folder). Any assistant that reads skills can use them with the server.
+
+| Skill | What it does | Sign-in |
+|-------|--------------|---------|
+| `call-a-public-api` | Finds an API, reads the endpoint and its auth, then writes code that matches it | No |
+| `update-docs-from-spec` | Syncs an API from its spec URL and reports breaking changes first, with a draft changelog | Yes |
+| `audit-docs-site` | Reviews your docs site and returns the top fixes, changing nothing until you approve | Yes |
+| `improve-endpoint-descriptions` | Rewrites thin descriptions, shows before and after, and gives you the spec change so the wording survives the next sync | Yes |
 
 ## Tools
 

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "specway": { "type": "http", "url": "https://specway.com/mcp" }
+  }
+}
