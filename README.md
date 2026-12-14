@@ -50,6 +50,8 @@ The plugin adds the server and four skills that teach the assistant the common j
 /plugin install specway --marketplace specway/specway-mcp
 ```
 
+The plugin connects to `https://specway.com/api/mcp`, the same server as the Claude connector, which asks you to sign in to a free Specway account when you first connect.
+
 ### Gemini CLI
 
 ```bash
