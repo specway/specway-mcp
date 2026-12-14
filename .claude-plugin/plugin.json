@@ -16,5 +16,8 @@
   ],
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://specway.com/privacy",
-  "license": "MIT"
+  "license": "MIT",
+  "supportUrl": "https://specway.com/contact",
+  "termsOfServiceUrl": "https://specway.com/terms",
+  "documentationUrl": "https://specway.com/help/ai-and-agents/use-specway-in-ai-assistants"
 }
