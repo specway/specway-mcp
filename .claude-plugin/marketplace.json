@@ -1,0 +1,15 @@
+{
+  "name": "specway",
+  "owner": {
+    "name": "Specway",
+    "url": "https://specway.com"
+  },
+  "plugins": [
+    {
+      "name": "specway",
+      "source": "./",
+      "description": "Real endpoints, parameters and auth for 1,400+ public APIs, plus skills to sync, audit and improve your own Specway API docs."
+    }
+  ],
+  "description": "The Specway plugin: the API Library MCP server plus skills for working with API docs."
+}

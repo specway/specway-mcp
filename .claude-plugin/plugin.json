@@ -1,0 +1,20 @@
+{
+  "name": "specway",
+  "version": "1.0.0",
+  "description": "Real endpoints, parameters and auth for 1,400+ public APIs, plus skills to sync, audit and improve your own Specway API docs.",
+  "author": {
+    "name": "Specway",
+    "url": "https://specway.com"
+  },
+  "homepage": "https://specway.com/features/mcp-server",
+  "repository": "https://github.com/specway/specway-mcp",
+  "keywords": [
+    "api",
+    "openapi",
+    "documentation",
+    "mcp"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://specway.com/privacy",
+  "license": "MIT"
+}
