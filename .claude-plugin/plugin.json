@@ -1,6 +1,6 @@
 {
   "name": "specway",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Real endpoints, parameters and auth for 1,400+ public APIs, plus skills to sync, audit and improve your own Specway API docs.",
   "author": {
     "name": "Specway",

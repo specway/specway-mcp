@@ -31,4 +31,4 @@ These steps only read the public library, so they work with any Specway account,
 
 User: "Refund the last charge for a Stripe customer, in Python."
 
-`specway_find_api("stripe")` → `specway_list_endpoints(site="stripe", query="refund")` → `specway_get_endpoint` for `POST /v1/refunds` → `specway_get_guides(site="stripe")` for the secret key header → Python using the `stripe` package or `requests`, with the key from `STRIPE_SECRET_KEY` and the docs link.
+`specway_find_api("stripe")` → `specway_list_endpoints(site="stripe", query="refund")` → `specway_get_endpoint` for `POST /v1/refunds` → `specway_get_guides(site="stripe")` for the secret key header → Python that reads the secret key from the environment, plus the docs link.

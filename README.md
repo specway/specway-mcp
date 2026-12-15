@@ -7,72 +7,25 @@ It does two things:
 - **Look up public APIs.** Search the library by name or by what an API does, then read its endpoints, parameters, schemas, authentication and guides. No account or sign-in needed.
 - **Manage your own Specway docs.** After you sign in with a Specway account, list your APIs, sync one from its spec URL, turn an API on or off, hide an endpoint, or reword an endpoint's description.
 
-This repository holds the documentation for the server. The server itself is hosted by Specway, so there is nothing to install or run.
+This repository holds the documentation for the server. The server itself is hosted by Specway.
 
 Registry name: `com.specway/api-library`
 
 ## Set it up
 
-The server speaks Streamable HTTP at `https://specway.com/mcp`.
+The server speaks Streamable HTTP at `https://specway.com/mcp`. Step-by-step setup for each assistant is in the [Specway guide](https://specway.com/help/ai-and-agents/use-specway-in-ai-assistants).
 
-### VS Code with GitHub Copilot
+- **Claude:** Specway is in the connector directory. Open **Settings**, then **Connectors**, find **Specway** and select **Connect**.
+- **Claude Code and Cursor:** follow the guide above.
+- **VS Code with GitHub Copilot:** open the Command Palette, choose **MCP: Add Server** and paste the server address. The tools then appear in Copilot Chat.
+- **Gemini:** this repository is also an extension for the Gemini command line app. Add it by its GitHub address.
+- **Anything else:** any client that supports remote MCP servers over Streamable HTTP can use the server address.
 
-Add this to `.vscode/mcp.json` in your workspace, or run **MCP: Add Server** from the Command Palette and paste the URL:
-
-```json
-{
-  "servers": {
-    "specway": {
-      "type": "http",
-      "url": "https://specway.com/mcp"
-    }
-  }
-}
-```
-
-Then open Copilot Chat in agent mode and the Specway tools are available.
-
-### Claude
-
-Specway is in Claude's connector directory. Open **Settings**, then **Connectors**, find **Specway** and select **Connect**.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http specway https://specway.com/mcp
-```
-
-### Claude Code plugin (server plus skills)
+### Plugin for Claude
 
 The plugin adds the server and four skills that teach the assistant the common jobs: calling a public API from its real docs, updating your docs from your spec, auditing your docs site, and improving endpoint descriptions.
 
-```
-/plugin install specway --marketplace specway/specway-mcp
-```
-
-The plugin connects to `https://specway.com/api/mcp`, the same server as the Claude connector, which asks you to sign in to a free Specway account when you first connect.
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/specway/specway-mcp
-```
-
-### Cursor
-
-Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
-
-```json
-{
-  "mcpServers": {
-    "specway": { "url": "https://specway.com/mcp" }
-  }
-}
-```
-
-### Other clients
-
-Any client that supports remote MCP servers over Streamable HTTP can use `https://specway.com/mcp`.
+It connects to the same server as the Claude connector, which asks you to sign in to a free Specway account when you first connect.
 
 ## Sign-in
 
